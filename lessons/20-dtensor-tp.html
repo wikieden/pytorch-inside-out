@@ -129,6 +129,8 @@ s.full_tensor()       # 56.0               ← 要真值时才 all_reduce
 </code></pre>
 <p>DTensor 的好处：<strong>你按单卡的写法写运算，它自己推出结果的摆放方式，必要时自动插通信</strong>。从 Shard 换到 Replicate 是 all_gather，Partial 换到 Replicate 是 all_reduce，Partial 换到 Shard 是 reduce_scatter（第 17 章的三个动词全对上了）。FSDP2 的参数就是 <code>Shard(0)</code> 的 DTensor（第 19 章）。</p>
 <p><strong>一句话</strong>：DTensor = 完整张量 + 摆放方式（Shard 切开、Replicate 复制、Partial 部分和）；换摆放方式就是集合通信。</p>
+<p><img alt="DTensor 的三种摆放：一个 4 × 2 的张量放在 2 张卡上" src="../figures/20-dtensor-tp-placements.png" />
+<em>图 20-1 · Shard(0) 切开、Replicate 每卡一份、Partial(sum) 每卡一个部分和</em></p>
 <h3 id="2026-11-14">第三步：张量并行——一层矩阵切到几张卡上（2026-11-14）</h3>
 <p>FSDP 是"平时切、用时拼"，计算时每卡还是算整层。<strong>张量并行（TP）</strong> 是<strong>计算本身</strong>就分开：每张卡只算一层的一部分。</p>
 <p><strong>MLP 的切法</strong>（Megatron 方案，Playbook 第 1107 行起）：<span class="arithmatex">\(Y = \text{ReLU}(X W_1) W_2\)</span>。</p>

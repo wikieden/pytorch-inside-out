@@ -126,6 +126,8 @@ dist.broadcast(t, src=1)
 </code></pre>
 <p><strong>集合操作的铁律</strong>：<strong>所有进程都要调用、按同样的顺序调用</strong>。有一个 rank 少调一次或顺序不同，其他 rank 会一直等，程序卡死（hang，第 22 章）。</p>
 <p><strong>一句话</strong>：all_reduce 加起来人人有，all_gather 拼起来人人有，reduce_scatter 加起来各拿一段，broadcast 一份复制给所有人；所有 rank 必须按同样顺序调用。</p>
+<p><img alt="集合通信的四个动词（2 个进程）" src="../figures/17-collectives-verbs.png" />
+<em>图 17-1 · 2 个进程时四个集合通信动词进去和出来的数</em></p>
 <h3 id="all_reduce-reduce_scatter-all_gather2026-11-14">第二步：all_reduce = reduce_scatter + all_gather（2026-11-14）</h3>
 <p>把 all_reduce 拆成两半：</p>
 <ol>

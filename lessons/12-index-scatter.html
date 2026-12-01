@@ -123,6 +123,8 @@ out.scatter_add(0, idx, src)        # tensor([4., 4., 2.])
 <p><strong>场景：MoE 合并专家输出</strong>。4 个 token 被路由到不同专家算完，结果要按 token 编号加回原来的位置（一个 token 若去了 2 个专家，两份结果按权重加起来）——就是 <code>index_add</code> / <code>scatter_add</code>。再比如：统计每个类别出现几次（<code>bincount</code> 也是它的特例）、图神经网络把邻居消息加到节点上。</p>
 <p><strong>注意</strong>：<code>scatter_</code>（不带 add）是"写入"，同一位置写多次时<strong>谁最后写算谁</strong>，GPU 上顺序不确定。要累加一定用 <code>_add</code> 版。</p>
 <p><strong>一句话</strong>：scatter_add 按下标把值加回去，同一位置可累加；MoE 合并、计数都用它；不带 add 的重复写顺序不定。</p>
+<p><img alt="gather 按下标取，scatter_add 按下标往回加" src="../figures/12-index-scatter-gather-scatter.png" />
+<em>图 12-1 · 左：gather 每行按目标类取一个；右：scatter_add 按下标把 src 加回去</em></p>
 <h3 id="topk-k-2026-11-14">第五步：<code>topk</code>——前 k 大的值和位置（2026-11-14）</h3>
 <pre><code class="language-python">v, i = torch.tensor([0.1, 0.5, 0.2, 0.9]).topk(2)
 v, i            # (tensor([0.9000, 0.5000]), tensor([3, 1]))

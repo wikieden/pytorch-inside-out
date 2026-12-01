@@ -170,6 +170,8 @@ list(m.state_dict().keys())         # ['fc1.weight', 'fc1.bias', 'fc2.weight', '
 </tbody>
 </table>
 <p><strong>一句话</strong>：模块组成一棵树，路径就是名字；state_dict 是"名字 → 张量"的清单，搬设备、转类型、存盘都是沿着树递归。</p>
+<p><img alt="继承 Module 就自动登记：一棵树 + 一张清单" src="../figures/07-nn-module-tree.png" />
+<em>图 7-1 · 子模块挂成一棵树，state_dict 按“路径.名字”把参数排成清单，一共 67 个数</em></p>
 <h3 id="train-eval2026-11-14">第三步：<code>train()</code> / <code>eval()</code>——两种工作状态（2026-11-14）</h3>
 <p>有些层在训练和推理时行为不同，最典型的是 <strong>Dropout（随机丢弃）</strong> 和 <strong>BatchNorm</strong>。</p>
 <p><strong>Dropout</strong>：训练时随机把一部分数清零（防止过拟合），剩下的放大 <span class="arithmatex">\(\frac{1}{1-p}\)</span> 倍保持期望不变：</p>

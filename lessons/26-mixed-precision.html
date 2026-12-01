@@ -144,6 +144,8 @@ jupyter lab ch26_mixed_precision.ipynb</code></pre><p>也可以下载后直接�
 <li>3.14159 转 FP8 E4M3 → <strong>3.25</strong>：只剩 3 位尾数，很粗。</li>
 </ul>
 <p><strong>一句话</strong>：指数位管范围、尾数位管精度；bf16 范围和 fp32 一样但很粗，fp16 更细但最大只到 65504。</p>
+<p><img alt="浮点数的位：符号 / 指数 / 尾数" src="../figures/26-mixed-precision-bits.png" />
+<em>图 26-1 · 五种浮点格式的符号 / 指数 / 尾数位数</em></p>
 <h3 id="bf16-vs-fp16-fp16-gradscaler2026-11-14">第二步：bf16 vs fp16——为什么 fp16 要 GradScaler（2026-11-14）</h3>
 <p><strong>fp16 的两个问题</strong>：</p>
 <ol>

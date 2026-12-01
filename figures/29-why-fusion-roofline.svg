@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="340" viewBox="0 0 860 340">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">roofline：算术强度决定受限于带宽还是算力</text>
+<text x="16.0" y="330.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">H100 拐点约 295 FLOP/字节。fp32 逐元素加法只有 0.083，深陷访存受限；n = 4096 的 bf16 矩阵乘约 1365，在算力受限区。</text>
+<line x1="100.0" y1="270.0" x2="720.0" y2="270.0" stroke="#e5e7eb" stroke-width="1"/>
+<text x="94.0" y="274.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">10^11</text>
+<line x1="100.0" y1="221.1" x2="720.0" y2="221.1" stroke="#e5e7eb" stroke-width="1"/>
+<text x="94.0" y="225.1" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">10^12</text>
+<line x1="100.0" y1="172.2" x2="720.0" y2="172.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="94.0" y="176.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">10^13</text>
+<line x1="100.0" y1="123.3" x2="720.0" y2="123.3" stroke="#e5e7eb" stroke-width="1"/>
+<text x="94.0" y="127.3" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">10^14</text>
+<line x1="100.0" y1="74.4" x2="720.0" y2="74.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="94.0" y="78.4" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">10^15</text>
+<line x1="100.0" y1="50.0" x2="100.0" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="100.0" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^-2</text>
+<line x1="203.3" y1="50.0" x2="203.3" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="203.3" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^-1</text>
+<line x1="306.7" y1="50.0" x2="306.7" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="306.7" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^0</text>
+<line x1="410.0" y1="50.0" x2="410.0" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="410.0" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^1</text>
+<line x1="513.3" y1="50.0" x2="513.3" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="513.3" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^2</text>
+<line x1="616.7" y1="50.0" x2="616.7" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="616.7" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^3</text>
+<line x1="720.0" y1="50.0" x2="720.0" y2="270.0" stroke="#f0f1f3" stroke-width="1"/>
+<text x="720.0" y="285.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="normal">10^4</text>
+<line x1="100.0" y1="270.0" x2="720.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<line x1="100.0" y1="50.0" x2="100.0" y2="270.0" stroke="#1f2937" stroke-width="1.3"/>
+<text x="410.0" y="302.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle" font-weight="normal">算术强度（FLOP / 字节，对数）</text>
+<text transform="translate(60.0,160.0) rotate(-90)" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="middle">能达到的 FLOP/s（对数）</text>
+<polyline points="100.0,293.2 103.1,291.7 106.2,290.3 109.3,288.8 112.5,287.3 115.6,285.8 118.7,284.4 121.8,282.9 124.9,281.4 128.0,280.0 131.2,278.5 134.3,277.0 137.4,275.5 140.5,274.1 143.6,272.6 146.7,271.1 149.8,269.6 153.0,268.2 156.1,266.7 159.2,265.2 162.3,263.7 165.4,262.3 168.5,260.8 171.7,259.3 174.8,257.8 177.9,256.4 181.0,254.9 184.1,253.4 187.2,251.9 190.4,250.5 193.5,249.0 196.6,247.5 199.7,246.1 202.8,244.6 205.9,243.1 209.0,241.6 212.2,240.2 215.3,238.7 218.4,237.2 221.5,235.7 224.6,234.3 227.7,232.8 230.9,231.3 234.0,229.8 237.1,228.4 240.2,226.9 243.3,225.4 246.4,223.9 249.5,222.5 252.7,221.0 255.8,219.5 258.9,218.0 262.0,216.6 265.1,215.1 268.2,213.6 271.4,212.1 274.5,210.7 277.6,209.2 280.7,207.7 283.8,206.3 286.9,204.8 290.1,203.3 293.2,201.8 296.3,200.4 299.4,198.9 302.5,197.4 305.6,195.9 308.7,194.5 311.9,193.0 315.0,191.5 318.1,190.0 321.2,188.6 324.3,187.1 327.4,185.6 330.6,184.1 333.7,182.7 336.8,181.2 339.9,179.7 343.0,178.2 346.1,176.8 349.2,175.3 352.4,173.8 355.5,172.3 358.6,170.9 361.7,169.4 364.8,167.9 367.9,166.5 371.1,165.0 374.2,163.5 377.3,162.0 380.4,160.6 383.5,159.1 386.6,157.6 389.7,156.1 392.9,154.7 396.0,153.2 399.1,151.7 402.2,150.2 405.3,148.8 408.4,147.3 411.6,145.8 414.7,144.3 417.8,142.9 420.9,141.4 424.0,139.9 427.1,138.4 430.3,137.0 433.4,135.5 436.5,134.0 439.6,132.6 442.7,131.1 445.8,129.6 448.9,128.1 452.1,126.7 455.2,125.2 458.3,123.7 461.4,122.2 464.5,120.8 467.6,119.3 470.8,117.8 473.9,116.3 477.0,114.9 480.1,113.4 483.2,111.9 486.3,110.4 489.4,109.0 492.6,107.5 495.7,106.0 498.8,104.5 501.9,103.1 505.0,101.6 508.1,100.1 511.3,98.6 514.4,97.2 517.5,95.7 520.6,94.2 523.7,92.8 526.8,91.3 529.9,89.8 533.1,88.3 536.2,86.9 539.3,85.4 542.4,83.9 545.5,82.4 548.6,81.0 551.8,79.5 554.9,78.0 558.0,76.5 561.1,75.1 564.2,74.7 567.3,74.7 570.5,74.7 573.6,74.7 576.7,74.7 579.8,74.7 582.9,74.7 586.0,74.7 589.1,74.7 592.3,74.7 595.4,74.7 598.5,74.7 601.6,74.7 604.7,74.7 607.8,74.7 611.0,74.7 614.1,74.7 617.2,74.7 620.3,74.7 623.4,74.7 626.5,74.7 629.6,74.7 632.8,74.7 635.9,74.7 639.0,74.7 642.1,74.7 645.2,74.7 648.3,74.7 651.5,74.7 654.6,74.7 657.7,74.7 660.8,74.7 663.9,74.7 667.0,74.7 670.2,74.7 673.3,74.7 676.4,74.7 679.5,74.7 682.6,74.7 685.7,74.7 688.8,74.7 692.0,74.7 695.1,74.7 698.2,74.7 701.3,74.7 704.4,74.7 707.5,74.7 710.7,74.7 713.8,74.7 716.9,74.7 720.0,74.7" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="195.2" cy="248.2" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="0.5"/>
+<text x="203.2" y="266.2" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#ea580c" text-anchor="start" font-weight="normal">fp32 add 0.083</text>
+<circle cx="561.9" cy="74.7" r="5" fill="#6b7280" stroke="#6b7280" stroke-width="0.5"/>
+<text x="553.9" y="64.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="end" font-weight="normal">拐点 ≈ 295</text>
+<circle cx="630.6" cy="74.7" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="0.5"/>
+<text x="638.6" y="92.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#2563eb" text-anchor="start" font-weight="normal">矩阵乘 n=4096：1365</text>
+</svg>

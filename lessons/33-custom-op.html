@@ -133,6 +133,8 @@ def _(x, y):
 <li>有了以后，<code>f(a, b) = add_relu(a * 2, b).sin()</code> 用 <code>torch._dynamo.explain</code> 看：<code>graphs 1, breaks 0</code>——自定义算子作为一个整体留在图里，前后的 <code>* 2</code> 和 <code>sin</code> 照常被 Inductor 处理。</li>
 </ul>
 <p><strong>一句话</strong>：custom_op 用类型标注声明签名、mutates_args 声明原地修改；register_fake 告诉编译器输出的形状，不然 compile / export 用不了。</p>
+<p><img alt="把自己的算子接进 PyTorch：注册哪几样" src="../figures/33-custom-op-register.png" />
+<em>图 33-1 · custom_op → register_fake → register_autograd → opcheck</em></p>
 <h3 id="register_autograd2026-11-15">第三步：<code>register_autograd</code>——给它反向公式（2026-11-15）</h3>
 <pre><code class="language-python">def setup_context(ctx, inputs, output):
     ctx.save_for_backward(output)           # 反向要用什么就存什么（第 4 章第五步）

@@ -177,6 +177,8 @@ nn.utils.rnn.pad_sequence(seqs, batch_first=True)
 </table>
 <p><strong>worker 的坑</strong>：每个 worker 是独立进程，有自己的一份 Dataset 拷贝和随机数状态。用 numpy 随机增强时要在 <code>worker_init_fn</code> 里给每个 worker 设不同种子，否则几个 worker 可能产生一样的"随机"增强（PyTorch 自己的 <code>torch</code> 随机数已经按 worker 区分）。Dataset 里别打开大文件句柄后再 fork，最好在 <code>__getitem__</code> 里按需打开。</p>
 <p><strong>一句话</strong>：worker 数 ≥ 读一批 ÷ 训一步，GPU 就不等数据；再配 pin_memory + non_blocking 让拷贝也异步。</p>
+<p><img alt="num_workers：找帮手并行备菜" src="../figures/08-dataloader-workers.png" />
+<em>图 8-1 · 读一批 40 ms、训一步 25 ms：worker 越多，GPU 越少等数据</em></p>
 <h3 id="dataset-2026-11-14">第四步：两种 Dataset 和分布式采样（2026-11-14）</h3>
 <table>
 <thead>

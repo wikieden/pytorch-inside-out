@@ -115,6 +115,8 @@ jupyter lab ch15_loss_optimizer.ipynb</code></pre><p>也可以下载后直接用
 </code></pre>
 <p><strong>常见错误</strong>：先 <code>softmax</code> 再喂给 <code>cross_entropy</code>（等于 softmax 了两次）；或者 target 给成 one-hot 浮点向量当成类别编号（新版也支持传概率分布，但含义不同）。直接传 logits 还有个好处：内部用 logsumexp（第 13 章），数值稳定。</p>
 <p><strong>一句话</strong>：cross_entropy 吃 logits（别先 softmax）和类别编号，算 <span class="arithmatex">\(-\log p_{\text{正确}}\)</span> 的平均。</p>
+<p><img alt="cross_entropy 吃 logits 和类别编号" src="../figures/15-loss-optimizer-ce.png" />
+<em>图 15-1 · logits 先 softmax，再取正确类的 −log p：−log 0.659 = 0.417</em></p>
 <h3 id="ignore_indexlabel_smoothing2026-11-14">第二步：语言模型的形状、ignore_index、label_smoothing（2026-11-14）</h3>
 <p>语言模型输出 (B, T, V)：每个位置对词表里 V 个词打分；目标 (B, T)。<code>cross_entropy</code> 要的是 (N, C) 和 (N,)，所以把前两维拍平：</p>
 <pre><code class="language-python">loss = F.cross_entropy(logits.view(-1, V), targets.view(-1))    # (B·T, V) 和 (B·T,)

@@ -2,7 +2,7 @@
 
 **在线阅读：<https://wikieden.github.io/pytorch-inside-out/>** · [讲义目录](https://wikieden.github.io/pytorch-inside-out/lessons/index.html) · [全部动画](https://wikieden.github.io/pytorch-inside-out/animations/index.html) · [复习卡片](https://wikieden.github.io/pytorch-inside-out/review.html) · [全部讲义书](https://wikieden.github.io/ai-books/)
 
-> 36 章 · 36 个动画（GIF + 可交互页面）· 135 张复习卡片 · 36 个代码模块和 notebook，数字都在本机 torch 2.15.0 上跑过 · 覆盖 study-plan 阶段 A–F 的全部讲义章节
+> 36 章 · 36 个动画（GIF + 可交互页面）· 37 张静态图 · 135 张复习卡片 · 36 个代码模块和 notebook，数字都在本机 torch 2.15.0 上跑过 · 覆盖 study-plan 阶段 A–F 的全部讲义章节
 
 ## 这本书讲什么
 
@@ -16,6 +16,7 @@
 
 - **一次一小步**：每个概念按"白话类比 → 公式（每个符号说清楚怎么读）→ 小数字亲手算一遍"讲。
 - **每章一个动画**：关键原理做成可交互页面，▶ 播放、→ 单步、↺ 从头开始，开关和滑块切换不同情形；GIF 版直接嵌在正文里。
+- **关键步骤配静态图**：37 张图嵌在讲解里（图 N-k），把讲义里的例子画出来：stride、分派表、autograd 账本、同步点、广播对齐、集合通信、DDP 分桶、ZeRO 显存、流水线气泡、浮点位、roofline、KV cache、Triton 分块、量化刻度等。
 - **数字都是实测的**：讲义里的输出、计时、文件大小都在本机（Mac，torch 2.15.0，CPU / MPS，分布式用 2 个 Gloo 进程）上跑过；需要 NVIDIA GPU 的部分标 `[GPU]`。
 - **对照原文**：讲到 AISPE、Ultra-Scale Playbook、多机报告的地方标了本地文本的行号；在线官方文档标〔在线〕。
 - **保留真实的学习过程**：练习与作答记录里是学习时的原话、对错和点评（目前除第 1 章外都待作答）。

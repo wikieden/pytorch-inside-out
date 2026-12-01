@@ -144,6 +144,8 @@ jupyter lab ch18_ddp.ipynb</code></pre><p>也可以下载后直接用 VS Code �
 </table>
 <p><code>bucket_cap_mb</code> 可以调：桶太小，通信次数多、启动开销大；桶太大，第一个桶要等很久才发，重叠变少。AISPE ch04 第 113–122 行讲了桶大小的取舍。</p>
 <p><strong>一句话</strong>：反向从后往前，梯度好一桶发一桶，通信藏在前面几层的计算后面；桶大小是"次数"和"重叠"的折中。</p>
+<p><img alt="DDP 分桶：边算反向，边发梯度" src="../figures/18-ddp-overlap.png" />
+<em>图 18-1 · 算完再发 72 ms；分桶后通信藏在反向里，48 ms</em></p>
 <h3 id="no_sync2026-11-14">第四步：梯度累积要用 <code>no_sync</code>（2026-11-14）</h3>
 <p>想要大 batch 但显存不够时，攒 k 个小 batch 的梯度再更新一次（第 9 章）。在 DDP 里，<strong>每次</strong> <code>backward</code> 都会触发 all_reduce。前 k − 1 次的通信是白费的（反正还没到更新的时候）。</p>
 <pre><code class="language-python">for i, (x, y) in enumerate(loader):

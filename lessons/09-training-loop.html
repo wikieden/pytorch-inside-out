@@ -207,6 +207,8 @@ sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_at)
 # 每步：opt.step(); sched.step()     ← sched 在 opt 之后
 </code></pre>
 <p><strong>一句话</strong>：学习率先线性升（warmup）再余弦降；<code>sched.step()</code> 放在 <code>opt.step()</code> 之后。</p>
+<p><img alt="学习率：warmup 直线升，再按余弦降到 0" src="../figures/09-training-loop-schedule.png" />
+<em>图 9-1 · warmup 100 步直线升到 3e−4，之后按余弦降到 0</em></p>
 <h3 id="2026-11-14_3">第五步：拼成完整的一步（2026-11-14）</h3>
 <pre><code class="language-python">model.train()
 for step, (x, y) in enumerate(loader):

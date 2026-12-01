@@ -147,6 +147,8 @@ print(y2.grad_fn)       # None
 </code></pre>
 <p><strong>为什么要拆成这么多站</strong>：因为"记账"、"选厨房"互不相干，拆开以后可以随意组合。以后要加新功能，比如"自动把数换成更省空间的低精度"（混合精度，第 26 章），只要在分派器里多加一种标签、多加一站，上千个算子都不用改。</p>
 <p><strong>一句话</strong>：一行 <code>x @ w</code> = 服务员接单（Python 前端）→ 前台看标签（分派器）→ 需要的话记账员记一笔（autograd）→ 对应设备的厨房做菜（kernel）。</p>
+<p><img alt="y = x @ w 经过的四站" src="../figures/01-op-journey-stations.png" />
+<em>图 1-1 · Python 前端 → 分派器 → autograd 记账 → kernel；不要梯度时 autograd 这一站不记账</em></p>
 <h3 id="_2">动画演示：一行代码的旅程</h3>
 <p><img alt="一行代码的旅程" src="../animations/01-op-journey.gif" /></p>
 <p>可交互版：<a href="../animations/01-op-journey.html">animations/01-op-journey.html</a>（要能点按钮，需要用本地服务打开，见 <a href="../animations/index.html">animations/README.md</a>"跑起来看"）。两个开关：<strong>要不要记账</strong>（<code>requires_grad</code>）、<strong>放在哪个设备</strong>（CPU / GPU）。</p>

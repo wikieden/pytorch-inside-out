@@ -156,6 +156,8 @@ L.grad_fn.next_functions[0][0].next_functions
 <li>反向公式在 PyTorch 源码 <code>tools/autograd/derivatives.yaml</code> 里，每个算子一条。</li>
 </ul>
 <p><strong>一句话</strong>：前向记节点连成图，反向从 loss 倒着走，每个节点乘上自己的放大倍数，最后存进叶子的 <code>.grad</code>。</p>
+<p><img alt="L = (w·x + b)²：前向记账，反向沿账本往回乘" src="../figures/04-autograd-graph.png" />
+<em>图 4-1 · L = (w·x + b)²：前向一路记账，反向沿账本倒着走、每站乘本地斜率</em></p>
 <h3 id="2026-11-14_3">第四步：两个常见坑——梯度会累加、原地修改会报错（2026-11-14）</h3>
 <p><strong>坑 1：梯度是"加"进 <code>.grad</code> 的，不是"覆盖"。</strong></p>
 <pre><code class="language-python">L.backward(retain_graph=True)   # 第一次：w.grad = 28

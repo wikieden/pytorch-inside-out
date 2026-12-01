@@ -135,6 +135,8 @@ jupyter lab ch11_shape_broadcast.ipynb</code></pre><p>也可以下载后直接�
 <p>报错长这样：<code>The size of tensor a (4) must match the size of tensor b (3) at non-singleton dimension 2</code>——"第 2 维上 4 和 3 对不上，而且都不是 1"。</p>
 <p><strong>广播不复制数据</strong>：拉伸靠的是第 2 章的 stride = 0。</p>
 <p><strong>一句话</strong>：从右往左对齐，每对相等或有一个是 1 或不存在；1 会被拉伸，靠 stride 0 不复制。</p>
+<p><img alt="广播：从右往左对齐，每一维要么相等、要么有一个是 1" src="../figures/11-shape-broadcast-align.png" />
+<em>图 11-1 · 从右往左对齐：每一维要么相等、要么有一个是 1；4 对 3 就报错</em></p>
 <h3 id="2026-11-14_1">第二步：最常见的坑——偏偏对上了，但对错了维（2026-11-14）</h3>
 <p>广播报错不可怕，可怕的是<strong>不报错但算错</strong>。</p>
 <p>例：每个样本（行）减去自己的均值。<code>x</code> 形状 (B, D)：</p>

@@ -160,6 +160,8 @@ add_relu_kernel[grid](x, y, out, n, BLOCK=1024)
 </table>
 <p>这就是第 29 章说的"读一次、写一次"：x、y 各读一遍，结果写一遍，中间的 <code>x + y</code> 只存在于寄存器。</p>
 <p><strong>一句话</strong>：program_id 定位、arange 拿一块下标、mask 挡越界、load / store 整块读写；grid = 向上取整（n / BLOCK）。</p>
+<p><img alt="一个 program 一块数：n = 2500、BLOCK = 1024" src="../figures/32-triton-model-grid.png" />
+<em>图 32-1 · n = 2500、BLOCK = 1024：3 个 program，最后一个只有 452 个在范围内，其余用 mask 挡掉</em></p>
 <h3 id="programsoftmax-2026-11-15">第三步：一行一个 program——行规约（softmax 的结构）（2026-11-15）</h3>
 <p>softmax、LayerNorm、RMSNorm 都是"<strong>每一行</strong>独立做一次规约"。Triton 的典型组织：<strong>一个 program 处理一整行</strong>，grid = 行数。</p>
 <p>伪代码（结构，不是完整实现）：</p>

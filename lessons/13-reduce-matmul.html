@@ -92,6 +92,8 @@ t.max(-1)         # values=[3., 6.], indices=[2, 2]   ← max 同时给值和位
 </code></pre>
 <p><code>dim=-1</code> 表示最后一维。深度学习里绝大多数规约都在最后一维（每个 token 自己的特征）上做：<code>softmax(-1)</code>、<code>mean(-1)</code>、LayerNorm。</p>
 <p><strong>一句话</strong>：dim 是被压扁的那一维；<code>keepdim=True</code> 保留位置方便广播回去。</p>
+<p><img alt="dim 是“被压扁的那一维”" src="../figures/13-reduce-matmul-dim.png" />
+<em>图 13-1 · sum(dim=0) 压扁行、每列加起来；sum(dim=1) 压扁列、每行加起来</em></p>
 <h3 id="2026-11-14">第二步：矩阵乘法的三种写法与它的计算量（2026-11-14）</h3>
 <table>
 <thead>
@@ -174,6 +176,8 @@ s          # tensor(256., dtype=torch.bfloat16)   ← 卡在 256！
 <p>而 <code>torch.ones(4096, dtype=torch.bfloat16).sum()</code> 得到 4096：PyTorch 的 sum kernel 内部<strong>用 float32 累加</strong>，最后才转回 bf16。</p>
 <p><strong>规矩</strong>：数据可以存成低精度，<strong>累加器（求和、矩阵乘的内部累加、softmax 的分母、loss、优化器状态）要用 float32</strong>。这正是第 9 章混合精度"敏感运算留 float32"、Tensor Core 用"bf16 输入、fp32 累加"的原因。fp16 还有另一个问题：最大只到 65504，<code>torch.tensor([1e4], dtype=torch.float16) * 10</code> 直接变 inf（第 26 章）。</p>
 <p><strong>一句话</strong>：低精度一路累加会"加不动"（bf16 加 1 卡在 256）；存可以低精度，累加要 float32。</p>
+<p><img alt="低精度累加会“加不动”：bf16 逐个加 1" src="../figures/13-reduce-matmul-bf16-sum.png" />
+<em>图 13-2 · bf16 逐个加 1，到 256 就加不动了；fp32 正常加到 1000</em></p>
 <h3 id="logsumexp-bf16">动画演示：logsumexp 与 bf16 累加</h3>
 <p><img alt="数值稳定" src="../animations/13-numerics.gif" /></p>
 <p>可交互版：<a href="../animations/13-numerics.html">animations/13-numerics.html</a>。按钮切换"logsumexp"和"bf16 累加"两个场景。</p>

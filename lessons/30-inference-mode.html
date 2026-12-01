@@ -160,6 +160,8 @@ jupyter lab ch30_inference_mode.ipynb</code></pre><p>也可以下载后直接用
 <p>一条 4096 token 的对话就是 <strong>2 GiB</strong>；batch 32 就是 64 GiB，比模型本身（14 GB）还大。</p>
 <p>所以新模型都在压 KV cache：<strong>GQA</strong>（分组查询注意力）让好几个 q 头<strong>共用</strong>一组 K、V 头。Llama-3-8B 有 32 个 q 头但只有 8 个 KV 头，每 token 只要 <span class="arithmatex">\(2 \times 32 \times 8 \times 128 \times 2 = 128\)</span> KB，是原来的 1/4。</p>
 <p><strong>一句话</strong>：KV cache = 2 × 层数 × KV 头数 × 头维度 × 字节，每 token；7B 约 0.5 MB/token，GQA 共享 KV 头能省几倍。</p>
+<p><img alt="KV cache 有多大：Llama-2-7B，bf16" src="../figures/30-inference-mode-kv.png" />
+<em>图 30-1 · Llama-2-7B 每 token 512 KB；GQA 只留 8 个 KV 头，128 KB</em></p>
 <h3 id="prefill-decode2026-11-14">第四步：prefill 与 decode——两种完全不同的负载（2026-11-14）</h3>
 <table>
 <thead>

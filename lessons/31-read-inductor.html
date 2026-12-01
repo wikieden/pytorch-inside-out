@@ -161,6 +161,8 @@ cpp_fused_gelu_0(buf1)                                                     # GEL
 </tbody>
 </table>
 <p><strong>一句话</strong>：数 kernel 数和中间 buf 数，看有没有多余 clone；Triton kernel 前的 autotune 列表是自动调参。</p>
+<p><img alt="读生成代码的 call 函数：gelu(x @ w + b)" src="../figures/31-read-inductor-call.png" />
+<em>图 31-1 · gelu(x @ w + b)：矩阵乘交给外部库，gelu 融成一个生成的 kernel</em></p>
 <h3 id="compile-2026-11-15">第四步：compile 什么时候不够、该手写（2026-11-15）</h3>
 <p>Inductor 擅长：逐元素链、逐元素 + 规约（softmax、norm）、简单的矩阵乘收尾融合。</p>
 <p>它<strong>不擅长或做不到</strong>的典型情况：</p>

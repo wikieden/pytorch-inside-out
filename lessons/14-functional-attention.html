@@ -173,6 +173,8 @@ jupyter lab ch14_functional_attention.ipynb</code></pre><p>也可以下载后直
     return (F.silu(x @ w1) * (x @ w3)) @ w2
 </code></pre>
 <p><strong>一句话</strong>：GELU / SiLU 是平滑的 ReLU；SwiGLU = SiLU 门 × 线性路，再投影，三个矩阵。</p>
+<p><img alt="三种常用激活：ReLU、GELU、SiLU" src="../figures/14-functional-attention-acts.png" />
+<em>图 14-1 · ReLU 一刀切；GELU、SiLU 是平滑版，负数那边有一小段往下弯</em></p>
 <h3 id="sdpa-attention2026-11-14">第四步：SDPA——一行 attention，背后自动挑最快的实现（2026-11-14）</h3>
 <p>自己写 attention（Transformer 第 9–17 章的公式）：</p>
 <pre><code class="language-python">s = q @ k.transpose(-1, -2) / math.sqrt(d)              # 打分

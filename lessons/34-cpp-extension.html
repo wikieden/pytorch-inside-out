@@ -176,6 +176,8 @@ load_inline(name=&quot;myext&quot;, cpp_sources=src, is_python_module=False, ext
 <p><code>is_python_module=False</code>：只加载 <code>.so</code>，靠 <code>TORCH_LIBRARY</code> 注册的算子从 <code>torch.ops.myext</code> 访问，不生成 Python 模块。新版 PyTorch 还支持只依赖稳定 ABI 构建，一个二进制适配多个 PyTorch 版本（<code>py_limited_api</code> 等，以当前文档为准）。</p>
 <p><strong>本机踩到的坑</strong>：<code>pip install ninja</code> 之后报 "Ninja is required"——因为 ninja 装在虚拟环境的 <code>bin/</code> 里，不在 PATH 上。把 <code>.venv/bin</code> 加进 PATH（或用 <code>uv run</code>）就好了。</p>
 <p><strong>一句话</strong>：学习用 load_inline（要 ninja + 编译器），正式发布用 setup.py；ninja 要在 PATH 上。</p>
+<p><img alt="C++ 扩展的两种构建方式" src="../figures/34-cpp-extension-build.png" />
+<em>图 34-1 · load_inline 运行时编译，setup.py 提前编译；都得到一个 .so，用 torch.ops 调用</em></p>
 <h3 id="2026-11-15_1">第四步：手写不一定更快——实测（2026-11-15）</h3>
 <p>同样的 <code>relu(x + y)</code>，<span class="arithmatex">\(2^{24}\)</span> 个 float32，本机 6 线程：</p>
 <table>

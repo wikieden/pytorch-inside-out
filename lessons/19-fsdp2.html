@@ -164,6 +164,8 @@ jupyter lab ch19_fsdp2.ipynb</code></pre><p>也可以下载后直接用 VS Code 
 <p>通信量和 DDP 一样（reduce_scatter + all_gather = all_reduce），显存却省了。ZeRO-3 更进一步，连参数平时也只存一段，用到时再拼，通信变成约 <span class="arithmatex">\(3\Psi\)</span>（Playbook 第 980–990 行：前向 all_gather、反向再 all_gather、梯度 reduce_scatter）。</p>
 <p><strong>激活不能切</strong>：每卡吃的数据不同，激活本来就不重复（Playbook 第 823 行）。</p>
 <p><strong>一句话</strong>：ZeRO-1 切优化器、ZeRO-2 再切梯度、ZeRO-3 连参数也切；ZeRO-3 每卡 16Ψ / N，通信从 2Ψ 变 3Ψ。</p>
+<p><img alt="7B 模型、8 张卡：每张卡要存多少（GB）" src="../figures/19-fsdp2-zero.png" />
+<em>图 19-1 · 7B 模型、8 张卡：切得越多，每张卡存得越少</em></p>
 <h3 id="fsdp2-2026-11-14">第三步：FSDP2 的一层是怎么跑的（2026-11-14）</h3>
 <p>PyTorch 的 ZeRO-3 实现叫 FSDP，新版 API 叫 <strong>FSDP2</strong>（<code>fully_shard</code>）。</p>
 <pre><code class="language-python">from torch.distributed.fsdp import fully_shard, MixedPrecisionPolicy

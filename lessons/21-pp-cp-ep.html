@@ -99,6 +99,8 @@ jupyter lab ch21_pp_cp_ep.ipynb</code></pre><p>也可以下载后直接用 VS Co
 <p>更进一步：<strong>interleaved（交错）</strong> 每卡放几小段不相邻的层，气泡再除以段数；<strong>Zero Bubble / DualPipe</strong>（DeepSeek-V3 用）把反向拆成"对输入求梯度"和"对权重求梯度"两部分来填气泡（Playbook 第 1830 行）。</p>
 <p>PyTorch：<code>torch.distributed.pipelining</code> 提供 <code>pipeline()</code> / <code>PipelineStage</code> 切模型，<code>ScheduleGPipe</code>（≈ AFAB）、<code>Schedule1F1B</code>、<code>ScheduleInterleaved1F1B</code>、<code>ScheduleInterleavedZeroBubble</code> 等调度。</p>
 <p><strong>一句话</strong>：切成 m 个小批，气泡占比 (p − 1) / m；1F1B 让激活显存不随 m 涨；交错、Zero Bubble 进一步压气泡。</p>
+<p><img alt="流水线并行的气泡：p = 4 段、m = 8 个 micro-batch（AFAB）" src="../figures/21-pp-cp-ep-bubble.png" />
+<em>图 21-1 · p = 4、m = 8 的 AFAB 流水线：灰色是空等，气泡 / 有效 = 0.375</em></p>
 <h3 id="cp2026-11-14">第三步：CP——序列太长就按序列切（2026-11-14）</h3>
 <p>128k 长度的序列，单卡连一层的激活都放不下。<strong>CP</strong> 把<strong>序列</strong>切成 N 段，每卡一段 token：</p>
 <ul>

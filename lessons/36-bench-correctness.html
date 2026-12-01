@@ -139,6 +139,8 @@ jupyter lab ch36_bench_correctness.ipynb</code></pre><p>也可以下载后直接
 </table>
 <p>GPU 上最省事：<code>triton.testing.do_bench(fn)</code>，它自动热身、同步、清 L2 缓存（不然第二次读同一块数据会命中缓存、测得虚快）、取分位数。</p>
 <p><strong>一句话</strong>：热身、同步、多次取中位数、线程数一致；GPU 上用 do_bench（还会清缓存）。</p>
+<p><img alt="测时间：第一次不算，取中位数，线程数要对" src="../figures/36-bench-correctness-timing.png" />
+<em>图 36-1 · 第 1 次 2.43 ms、之后中位数 0.42 ms；benchmark.Timer 默认 1 线程 0.70 ms</em></p>
 <h3 id="2026-11-15_1">第二步：有效带宽——知道离上限多远（2026-11-15）</h3>
 <p>光有时间不知道好坏。第 29 章说访存受限的 kernel 用<strong>有效带宽</strong>衡量：</p>
 <div class="arithmatex">\[\text{有效带宽} = \frac{\text{必须读写的字节数}}{\text{实测时间}}\]</div>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">CPU 下单就走，GPU 排队做；同步点让 CPU 停下来等</text>
+<text x="16.0" y="320.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">上：没有同步点，CPU 一路往前下单，GPU 的活首尾相接。下：每步末尾有一个 .item()（同步点），CPU 要等 GPU 做完才能下一单，GPU 队列被吃空，出现空白。</text>
+<text x="450.0" y="55.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">没有同步点</text>
+<text x="120.0" y="83.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">CPU 下单</text>
+<rect x="130.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="158.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="186.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="214.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="242.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="270.0" y="65.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<text x="120.0" y="116.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">GPU 执行</text>
+<rect x="151.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="256.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="361.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="466.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="571.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="676.0" y="98.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<text x="450.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">每步一个 .item()</text>
+<text x="120.0" y="203.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">CPU 下单</text>
+<rect x="130.0" y="185.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="256.0" y="185.0" width="14.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="270.0" y="185.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="396.0" y="185.0" width="14.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="410.0" y="185.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="536.0" y="185.0" width="14.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="550.0" y="185.0" width="21.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="676.0" y="185.0" width="14.0" height="26.0" rx="3" fill="#6b7280" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<text x="120.0" y="236.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">GPU 执行</text>
+<rect x="151.0" y="218.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="291.0" y="218.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="431.0" y="218.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<rect x="571.0" y="218.0" width="105.0" height="26.0" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" opacity="0.8"/>
+<text x="200.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="normal"></text>
+<text x="340.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="normal"></text>
+<text x="480.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="normal"></text>
+<text x="620.0" y="175.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10" fill="#1f2937" text-anchor="middle" font-weight="normal"></text>
+<text x="263.0" y="270.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#dc2626" text-anchor="start" font-weight="normal">↑ GPU 空着：CPU 在等结果、再下单</text>
+</svg>

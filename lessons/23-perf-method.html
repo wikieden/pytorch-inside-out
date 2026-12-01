@@ -115,6 +115,8 @@ jupyter lab ch23_perf_method.ipynb</code></pre><p>也可以下载后直接用 VS
 <p><strong>多少算好</strong>（多机报告第 72–73 行）：dense 模型 50% 左右是好成绩；多机 MoE 能到 40% 就是一流（DeepSeek-V3 在 2048 张 H800 上约 39–44%）。低于 20% 通常说明有明显的浪费。</p>
 <p><strong>MFU vs HFU</strong>：用了激活重计算（第 27 章）时，硬件实际多做了一遍前向。HFU 把重算也算进去，会"虚高"；MFU 只算模型必需的 6N，所以对比不同方案时用 MFU（Playbook 第 431–440 行）。</p>
 <p><strong>一句话</strong>：MFU = 6N × token/s ÷ 总峰值；dense 50% 好、MoE 40% 一流；比较时用 MFU 不用 HFU。</p>
+<p><img alt="MFU：实际做了多少 ÷ 最多能做多少" src="../figures/23-perf-method-mfu.png" />
+<em>图 23-1 · 7B 模型在 8 张 H100 上每秒 9.6 万 token：MFU ≈ 51%</em></p>
 <h3 id="2026-11-14">第三步：慢在哪——四类瓶颈（2026-11-14）</h3>
 <p>MFU 低，时间去哪了？大致四类：</p>
 <table>

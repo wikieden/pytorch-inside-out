@@ -146,6 +146,8 @@ set_state_dict(model, opt, model_state_dict=state[&quot;model&quot;], optim_stat
 </tbody>
 </table>
 <p><strong>一句话</strong>：hang 多半是各 rank 的集合通信次数或顺序不一致；条件分支、提前退出、只在 rank 0 调用通信是三大来源。</p>
+<p><img alt="hang：两个 rank 发起的集合通信对不上" src="../figures/22-dcp-debug-hang.png" />
+<em>图 22-1 · 两个 rank 发起的集合通信顺序对不上，两边都卡住、不报错</em></p>
 <h3 id="2026-11-14_1">第四步：排错工具箱（2026-11-14）</h3>
 <table>
 <thead>

@@ -153,6 +153,8 @@ jupyter lab ch29_why_fusion.ipynb</code></pre><p>也可以下载后直接用 VS 
 </table>
 <p><strong>结论</strong>：Transformer 里<strong>矩阵乘</strong>算力受限，靠 Tensor Core 和低精度（第 26 章）；<strong>其余几乎所有算子</strong>（加偏置、激活、残差、norm、softmax、dropout、RoPE……）都是访存受限的，<strong>它们的时间只取决于读写了多少字节</strong>。</p>
 <p><strong>一句话</strong>：矩阵乘算力受限，其余逐元素、规约算子几乎全是访存受限，时间只看读写字节数。</p>
+<p><img alt="roofline：算术强度决定受限于带宽还是算力" src="../figures/29-why-fusion-roofline.png" />
+<em>图 29-1 · H100 的 roofline：fp32 加法在访存受限区，n = 4096 的矩阵乘在算力受限区</em></p>
 <h3 id="2026-11-14_1">第三步：融合省的是字节——实测（2026-11-14）</h3>
 <p>既然访存受限的算子只看字节数，<strong>少读写几次</strong>就快。</p>
 <p><span class="arithmatex">\(y = \text{GELU}(x + b) \times s\)</span>，x、b、s 各 <span class="arithmatex">\(2^{24}\)</span> 个 float32（每个 64 MiB）：</p>

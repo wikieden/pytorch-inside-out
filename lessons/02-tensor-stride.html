@@ -170,6 +170,8 @@ x.data_ptr() == t.data_ptr()  # True
 </code></pre>
 <p><strong>常见的 view 操作</strong>：<code>view</code>、<code>t / transpose / permute</code>、切片、<code>unsqueeze / squeeze</code>、<code>expand</code>、<code>narrow</code>、<code>unflatten</code>。</p>
 <p><strong>一句话</strong>：view = 新说明书 + 旧 storage；几乎零开销，但改一个另一个也变。</p>
+<p><img alt="一排数 + 说明书：同一块 storage，三种看法" src="../figures/02-tensor-stride-stride.png" />
+<em>图 2-1 · 同一块 storage，x、x.t()、x[:, 1:] 三种看法，只是 shape、stride、offset 不同</em></p>
 <h3 id="contiguous2026-11-14">第三步：contiguous——说明书是不是"老老实实按行排"（2026-11-14）</h3>
 <p><strong>contiguous（连续）</strong>：stride 恰好是"行优先、紧挨着排"的那一种。shape (2, 3) 的标准 stride 是 (3, 1)；shape (3, 2) 的标准 stride 是 (2, 1)。</p>
 <p><code>x.t()</code> 的 shape 是 (3, 2)，stride 却是 (1, 3)，不是标准的 (2, 1)，所以 <strong>不连续</strong>：</p>

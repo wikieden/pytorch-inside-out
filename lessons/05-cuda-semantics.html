@@ -139,6 +139,8 @@ t2 = time.perf_counter()          # 真正做完：10.2 ms
 <p><strong>为什么同步点伤性能</strong>：等的那一刻 GPU 队列被"吃空"了。CPU 拿到数后才开始给下一步下单，而 Python 下单本身有开销，GPU 就会<strong>空等一小段</strong>。训练里每步都 <code>print(loss.item())</code>，每步都会出现这样的空隙（第 24 章在时间线上能直接看到）。</p>
 <p><strong>改法</strong>：日志每 N 步打一次；数据相关的 <code>if</code> 用 <code>torch.where</code> 改写（第 12 章）；需要在 GPU 上累计的指标就留在 GPU 上，最后再取。</p>
 <p><strong>一句话</strong>：要"拿数回来"的写法都是同步点；同步一次，GPU 就可能空等一次。</p>
+<p><img alt="CPU 下单就走，GPU 排队做；同步点让 CPU 停下来等" src="../figures/05-cuda-semantics-timeline.png" />
+<em>图 5-1 · 没有同步点时 GPU 的活首尾相接；每步一个 .item() 时 CPU 要等，GPU 出现空白</em></p>
 <h3 id="stream2026-11-14">第三步：stream——多条后厨轨道（2026-11-14）</h3>
 <p><strong>stream（流）</strong> = 一条队列。同一条 stream 里的单子<strong>严格按顺序</strong>做；不同 stream 之间<strong>可以同时做</strong>。</p>
 <p>默认所有运算都在"默认 stream"上。多开一条 stream 的典型用途：<strong>一边算这一批，一边把下一批数据从 CPU 拷进显存</strong>。</p>

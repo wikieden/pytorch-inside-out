@@ -143,6 +143,8 @@ _, code = run_and_get_code(torch.compile(lambda x: (x.sin().cos() * 2).sum(-1)),
 </code></pre>
 <p>名字里 <code>fused</code>（融合）后面把四个算子都列上了。</p>
 <p><strong>一句话</strong>：compile = Dynamo 抓图 → AOTAutograd 配反向 → Inductor 融合生成代码；第一次调用编译，之后查 guards 直接复用。</p>
+<p><img alt="torch.compile 的三道工序" src="../figures/06-compile-stack-stages.png" />
+<em>图 6-1 · Dynamo 抓图 → AOTAutograd 配反向 → Inductor 融合生成代码；四个小算子融成一个 kernel</em></p>
 <h3 id="dynamo-2026-11-14">第三步：断图——Dynamo 抄不下去的地方（2026-11-14）</h3>
 <p>有些代码 Dynamo 没法抄进一张图，只好<strong>把图切断</strong>：前半段编一张图，回到普通 Python 执行这一句，再从后面接着抄。这叫 <strong>graph break（断图）</strong>。</p>
 <p>最常见的原因：<strong>Python 的 <code>if</code> 依赖张量的值</strong>。</p>

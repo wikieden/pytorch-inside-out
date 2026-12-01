@@ -192,6 +192,8 @@ y.grad_fn.next_functions      # ((None, 0), (&lt;ToCopyBackward0&gt;, 0))
 <li>第 33 章自己注册算子，就是往这张表里加一行。</li>
 </ul>
 <p><strong>一句话</strong>：分派器 = 一张"算子 × 标签"的大表；加功能加一列，加算子加一行。</p>
+<p><img alt="每个算子一张“标签 → 实现”的表" src="../figures/03-dispatcher-table.png" />
+<em>图 3-1 · 分派器拿着张量的标签，去 aten::mm 的表里查该调用哪个实现</em></p>
 <h3 id="meta-inference_mode2026-11-14">第四步：两个特别的标签——Meta 和 inference_mode（2026-11-14）</h3>
 <p><strong>Meta 设备</strong>：厨房只算"做出来的菜多大"，不真做。</p>
 <pre><code class="language-python">m = torch.empty(10**6, 10**6, device=&quot;meta&quot;)    # 名义上 10¹² 个 float32 = 4 TB

@@ -127,6 +127,8 @@ rank, world = dist.get_rank(), dist.get_world_size()
 </code></pre>
 <p><strong>rank 0 的特殊身份</strong>：习惯上只有 rank 0 打日志、存 checkpoint（第 22 章的分布式 checkpoint 例外，要大家一起存）。其他 rank 也打印的话，屏幕上会有 8 份重复输出。</p>
 <p><strong>一句话</strong>：world_size 是总人数，rank 是全局座位号，local_rank 是本机座位号（决定用哪张卡）；rank 0 管日志。</p>
+<p><img alt="三个编号：rank、local_rank、world_size" src="../figures/16-process-model-ranks.png" />
+<em>图 16-1 · 2 台机器 × 4 张卡：world_size = 8，机器 1 上 local_rank 2 的进程是 rank 6</em></p>
 <h3 id="torchrun-2026-11-14">第三步：torchrun 帮你起进程、发编号（2026-11-14）</h3>
 <p>你不用自己开 8 个进程。<strong>torchrun</strong> 负责：在每台机器上起 N 个进程，给每个进程设好环境变量，让它们通过 <strong>rendezvous（会合）</strong> 互相找到。</p>
 <pre><code class="language-bash"># 单机 8 卡

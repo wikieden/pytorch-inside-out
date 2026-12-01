@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">量化 = 一把更粗的尺子 + 一个缩放系数</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">对称量化：s = max|w| / 127（int8）或 / 7（int4），q = round(w / s)。int8 刻度密，还原几乎不变；int4 只有 15 个刻度，误差明显。</text>
+<text x="110.0" y="94.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">int8：s = 1 / 127</text>
+<line x1="120.0" y1="90.0" x2="800.0" y2="90.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="85.0" x2="120.0" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="141.4" y1="85.0" x2="141.4" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="162.8" y1="85.0" x2="162.8" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="184.3" y1="85.0" x2="184.3" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="205.7" y1="85.0" x2="205.7" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="227.1" y1="85.0" x2="227.1" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="248.5" y1="85.0" x2="248.5" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="269.9" y1="85.0" x2="269.9" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="291.3" y1="85.0" x2="291.3" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="312.8" y1="85.0" x2="312.8" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="334.2" y1="85.0" x2="334.2" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="355.6" y1="85.0" x2="355.6" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="377.0" y1="85.0" x2="377.0" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="398.4" y1="85.0" x2="398.4" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="419.8" y1="85.0" x2="419.8" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="441.3" y1="85.0" x2="441.3" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="462.7" y1="85.0" x2="462.7" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="484.1" y1="85.0" x2="484.1" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="505.5" y1="85.0" x2="505.5" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="526.9" y1="85.0" x2="526.9" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="548.3" y1="85.0" x2="548.3" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="569.8" y1="85.0" x2="569.8" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="591.2" y1="85.0" x2="591.2" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="612.6" y1="85.0" x2="612.6" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="634.0" y1="85.0" x2="634.0" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="655.4" y1="85.0" x2="655.4" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="676.9" y1="85.0" x2="676.9" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="698.3" y1="85.0" x2="698.3" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="719.7" y1="85.0" x2="719.7" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="741.1" y1="85.0" x2="741.1" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="762.5" y1="85.0" x2="762.5" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="783.9" y1="85.0" x2="783.9" y2="95.0" stroke="#9ca3af" stroke-width="0.8"/>
+<circle cx="256.0" cy="74.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="256.5" cy="106.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="256.5" y="126.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">-0.598</text>
+<circle cx="528.0" cy="74.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="526.9" cy="106.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="526.9" y="126.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">0.197</text>
+<circle cx="800.0" cy="74.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="800.0" cy="106.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="800.0" y="126.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">1</text>
+<text x="110.0" y="194.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">int4：s = 1 / 7</text>
+<line x1="120.0" y1="190.0" x2="800.0" y2="190.0" stroke="#6b7280" stroke-width="1.4"/>
+<line x1="120.0" y1="185.0" x2="120.0" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="168.6" y1="185.0" x2="168.6" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="217.1" y1="185.0" x2="217.1" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="265.7" y1="185.0" x2="265.7" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="314.3" y1="185.0" x2="314.3" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="362.9" y1="185.0" x2="362.9" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="411.4" y1="185.0" x2="411.4" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="460.0" y1="185.0" x2="460.0" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="508.6" y1="185.0" x2="508.6" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="557.1" y1="185.0" x2="557.1" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="605.7" y1="185.0" x2="605.7" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="654.3" y1="185.0" x2="654.3" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="702.9" y1="185.0" x2="702.9" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="751.4" y1="185.0" x2="751.4" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<line x1="800.0" y1="185.0" x2="800.0" y2="195.0" stroke="#9ca3af" stroke-width="0.8"/>
+<circle cx="256.0" cy="174.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="265.7" cy="206.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="265.7" y="226.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">-0.571</text>
+<circle cx="528.0" cy="174.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="508.6" cy="206.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="508.6" y="226.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">0.143</text>
+<circle cx="800.0" cy="174.0" r="5" fill="#2563eb" stroke="#2563eb" stroke-width="1.4"/>
+<circle cx="800.0" cy="206.0" r="5" fill="#ea580c" stroke="#ea580c" stroke-width="1.4"/>
+<text x="800.0" y="226.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#ea580c" text-anchor="middle" font-weight="normal">1</text>
+<line x1="420.0" y1="268.0" x2="442.0" y2="268.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="448.0" y="272.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">原值 [−0.6, 0.2, 1.0]</text>
+<line x1="640.0" y1="268.0" x2="662.0" y2="268.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="668.0" y="272.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">还原值</text>
+</svg>

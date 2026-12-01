@@ -191,6 +191,8 @@ for batch in data:
 </table>
 <p><strong>省事的办法</strong>：<code>torch.compile(model, mode="reduce-overhead")</code> 自动用 CUDA Graph（cudagraph trees，管理多张图和它们的显存），自动处理热身和静态缓冲。遇到不满足条件的地方会跳过不录（用日志看 "skipping cudagraphs" 原因）。</p>
 <p><strong>一句话</strong>：CUDA Graph 把一串 kernel 录成一个，之后一次 launch 重放；要求形状和地址固定、不能有同步和新分配；reduce-overhead 模式自动帮你做。</p>
+<p><img alt="CUDA Graph：录一次，重放很多次" src="../figures/28-compile-graphs-graph.png" />
+<em>图 28-1 · eager 每个小算子都要 CPU 发一次；CUDA Graph 录一次、一条命令重放整串</em></p>
 <h3 id="2026-11-14_1">第四步：什么时候值得（2026-11-14）</h3>
 <table>
 <thead>

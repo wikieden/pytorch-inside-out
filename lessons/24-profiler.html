@@ -170,6 +170,8 @@ train_step                     5.33%   431.019us      99.47%      8.045ms       
 </table>
 <p>一行改动，每步快了 30%。（这是 CPU 上的数；GPU 上 kernel 启动开销更大，fused 的收益通常更明显。）然后回到第一步：现在最大的块是什么？—— matmul 了，那就该看第 26 章的精度和形状。</p>
 <p><strong>一句话</strong>：找到最大的块 → 只改它 → 再测；默认 AdamW 在小模型上可能占一半时间，fused 一行解决。</p>
+<p><img alt="改一处、再测：AdamW 换成 fused" src="../figures/24-profiler-fused.png" />
+<em>图 24-1 · AdamW 换成 fused=True：每步 2.61 → 1.82 ms，优化器 1.25 → 0.51 ms</em></p>
 <h3 id="2026-11-14_2">第四步：读时间线——找空白、找碎块、找等待（2026-11-14）</h3>
 <p>表格是"总账"，时间线是"录像"。把 <code>trace.json</code> 拖进 ui.perfetto.dev（或 <code>chrome://tracing</code>），GPU 训练时能看到 CPU 线程和 GPU stream 两排：</p>
 <table>

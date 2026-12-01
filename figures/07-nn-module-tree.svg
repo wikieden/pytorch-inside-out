@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">继承 Module 就自动登记：一棵树 + 一张清单</text>
+<text x="16.0" y="310.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">三个子模块挂在根上；有参数的是 fc1（8×4 权重 + 8 个 bias）和 fc2（3×8 + 3），Dropout 没有参数。state_dict 就是按“路径.名字”排成的清单，一共 67 个数。</text>
+<rect x="60.0" y="130.0" width="120.0" height="50.0" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4" opacity="1"/>
+<text x="120.0" y="158.9" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">Net（根）</text>
+<rect x="260.0" y="60.0" width="200.0" height="54.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="360.0" y="83.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">fc1</text>
+<text x="360.0" y="100.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">Linear(4, 8)：32 + 8</text>
+<line x1="180.0" y1="138.0" x2="264.7" y2="114.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="264.7,114.0 258.2,120.2 255.9,112.1" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="260.0" y="140.0" width="200.0" height="54.0" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.4" opacity="1"/>
+<text x="360.0" y="163.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">drop</text>
+<text x="360.0" y="180.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">Dropout：0 个参数</text>
+<line x1="180.0" y1="158.0" x2="260.0" y2="162.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="260.0,162.0 251.9,165.8 252.3,157.4" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="260.0" y="220.0" width="200.0" height="54.0" rx="8" fill="#e0ecff" stroke="#2563eb" stroke-width="1.4" opacity="1"/>
+<text x="360.0" y="243.8" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">fc2</text>
+<text x="360.0" y="260.7" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#4b5563" text-anchor="middle" font-weight="normal">Linear(8, 3)：24 + 3</text>
+<line x1="180.0" y1="178.0" x2="289.6" y2="220.0" stroke="#4b5563" stroke-width="1.6"/>
+<polygon points="289.6,220.0 280.6,221.1 283.7,213.2" fill="#4b5563" stroke="#4b5563" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="640.0" y="70.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="bold">state_dict</text>
+<rect x="540.0" y="85.0" width="200.0" height="32.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="640.0" y="106.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">fc1.weight  (8, 4)</text>
+<rect x="540.0" y="125.0" width="200.0" height="32.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="640.0" y="146.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">fc1.bias  (8,)</text>
+<rect x="540.0" y="165.0" width="200.0" height="32.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="640.0" y="186.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">fc2.weight  (3, 8)</text>
+<rect x="540.0" y="205.0" width="200.0" height="32.0" rx="4" fill="#16a34a" stroke="none" stroke-width="1.4" opacity="0.25"/>
+<text x="640.0" y="226.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="middle" font-weight="normal">fc2.bias  (3,)</text>
+<text x="640.0" y="265.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="bold">合计 67 个参数</text>
+</svg>

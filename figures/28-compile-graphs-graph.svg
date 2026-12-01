@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="17" fill="#1f2937" text-anchor="start" font-weight="bold">CUDA Graph：录一次，重放很多次</text>
+<text x="16.0" y="290.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="normal">eager 每个小算子都要 CPU 发一次启动命令（灰），小算子多时启动开销比计算还长；CUDA Graph 录一次，之后一条命令重放整串。</text>
+<text x="150.0" y="90.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">eager</text>
+<rect x="160.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="182.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="198.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="220.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="236.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="258.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="274.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="296.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="312.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="334.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="350.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="372.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="388.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="410.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="426.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="448.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="464.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="486.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="502.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="524.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="540.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="562.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="578.0" y="70.0" width="22.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="600.0" y="70.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="624.0" y="89.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">每个都要 CPU 发一次</text>
+<rect x="160.0" y="140.0" width="40.0" height="28.0" rx="2" fill="#6b7280" stroke="none" stroke-width="1.4" opacity="0.6"/>
+<rect x="202.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="218.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="234.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="250.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="266.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="282.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="298.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="314.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="330.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="346.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="362.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<rect x="378.0" y="140.0" width="14.0" height="28.0" rx="2" fill="#2563eb" stroke="none" stroke-width="1.4" opacity="0.85"/>
+<text x="150.0" y="160.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="12" fill="#1f2937" text-anchor="end" font-weight="normal">CUDA Graph</text>
+<text x="402.0" y="159.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11" fill="#6b7280" text-anchor="start" font-weight="normal">一条命令重放整串</text>
+<line x1="160.0" y1="216.0" x2="182.0" y2="216.0" stroke="#6b7280" stroke-width="2.5"/>
+<text x="188.0" y="220.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">CPU 发启动命令</text>
+<line x1="160.0" y1="238.0" x2="182.0" y2="238.0" stroke="#2563eb" stroke-width="2.5"/>
+<text x="188.0" y="242.0" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans CJK SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#1f2937" text-anchor="start" font-weight="normal">GPU 上的小 kernel</text>
+</svg>

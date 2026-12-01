@@ -201,6 +201,8 @@ for x, y in loader:
 </code></pre>
 <p><code>record_stream</code> 那一行是为了第 5 章的缓存分配器：张量是在拷贝轨道上分配的，如果不告诉分配器它还在主轨道上用，分配器可能提前把这块显存借给别人。</p>
 <p><strong>一句话</strong>：用第二条 stream 提前拷下一批，用之前 wait_stream，再 record_stream 防止显存被提前回收。</p>
+<p><img alt="等数据 18 ms、计算 30 ms：GPU 有 37.5% 的时间在等" src="../figures/25-input-sync-prefetch.png" />
+<em>图 25-1 · 等数据 18 ms、计算 30 ms：排队做每步 48 ms，预取后 30 ms</em></p>
 <h3 id="_2">动画演示：一项项去掉等待</h3>
 <p><img alt="数据管道优化" src="../animations/25-input-pipeline.gif" /></p>
 <p>可交互版：<a href="../animations/25-input-pipeline.html">animations/25-input-pipeline.html</a>。四个开关可以单独开关：<strong>预分词、num_workers=4、pin_memory + non_blocking、去掉每步 .item()</strong>。</p>

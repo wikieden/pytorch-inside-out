@@ -169,6 +169,8 @@ model.load_state_dict(sd, strict=False)    # _IncompatibleKeys(missing_keys=['fc
             &quot;step&quot;: step, &quot;rng&quot;: torch.get_rng_state()}, f&quot;ckpt_{step}.pt&quot;)
 </code></pre>
 <p><strong>一句话</strong>：续训要存模型 + 优化器 + 调度器 + 步数 + 随机数状态；AdamW 存档约是参数的 3 倍。</p>
+<p><img alt="断点续训的存档有多大：1000 × 1000 的 Linear" src="../figures/10-save-load-ckpt.png" />
+<em>图 10-1 · 1000 × 1000 的 Linear：参数 4 MB，AdamW 两份状态 8 MB，存档约是模型的 3 倍</em></p>
 <h3 id="2026-11-14_1">第四步：加载的三个实用开关（2026-11-14）</h3>
 <table>
 <thead>

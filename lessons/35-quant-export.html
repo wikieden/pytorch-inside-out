@@ -119,6 +119,8 @@ jupyter lab ch35_quant_export.ipynb</code></pre><p>也可以下载后直接用 V
 </table>
 <p>int4 的格子粗了 18 倍，误差大得多。（例子特意避开了 <span class="arithmatex">\(w/s\)</span> 正好落在两个整数正中间的情况，比如 −0.5 ÷ (1/7) = −3.5：那时舍入方向取决于浮点误差，float32 和 float64 可能一个给 −3、一个给 −4。）所以 int4 一般<strong>分组</strong>：每 32 / 64 / 128 个权重共用一个 s（group-wise，分组量化），一个离群值只拖累自己那一组（和第 26 章 FP8 的分块缩放同一个思路）。</p>
 <p><strong>一句话</strong>：量化 = 选缩放系数 s，存 round(w / s) 的整数，用时乘回 s；位数越少格子越粗，int4 要分组缩放。</p>
+<p><img alt="量化 = 一把更粗的尺子 + 一个缩放系数" src="../figures/35-quant-export-grid.png" />
+<em>图 35-1 · [−0.6, 0.2, 1.0] 在 int8 和 int4 的刻度上还原成什么</em></p>
 <h3 id="2026-11-15_1">第二步：量化什么——权重、激活（2026-11-15）</h3>
 <table>
 <thead>
