@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/22-hang.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>分布式 hang</title><link rel="stylesheet" href="anim.css">
+<html lang="zh"><head><meta name="description" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序：《PyTorch 从里到外》第 22 章 · 分布式存档与排错：每卡存一片，卡死先查顺序的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/22-hang.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序 · PyTorch 从里到外">
+<meta property="og:description" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序：《PyTorch 从里到外》第 22 章 · 分布式存档与排错：每卡存一片，卡死先查顺序的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/pytorch-inside-out/animations/22-hang.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序 · PyTorch 从里到外">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta name="twitter:title" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序 · PyTorch 从里到外">
+<meta name="twitter:description" content="分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序：《PyTorch 从里到外》第 22 章 · 分布式存档与排错：每卡存一片，卡死先查顺序的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序","url":"https://wikieden.github.io/pytorch-inside-out/animations/22-hang.html","description":"分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序：《PyTorch 从里到外》第 22 章 · 分布式存档与排错：每卡存一片，卡死先查顺序的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/pytorch-inside-out/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"PyTorch 从里到外","item":"https://wikieden.github.io/pytorch-inside-out/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/pytorch-inside-out/animations/"},{"@type":"ListItem","position":4,"name":"分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分布式 hang · 分布式存档与排错：每卡存一片，卡死先查顺序 · PyTorch 从里到外</title><link rel="stylesheet" href="anim.css">
 <style>svg text.cap{font-size:15px;font-weight:500}svg text.big{font-size:14px;font-weight:500}svg text.code{font-family:ui-monospace,Menlo,monospace;font-size:12px}</style></head>
 <body><main>
 <h1>第 22 章 · 条件分支导致的卡死</h1>

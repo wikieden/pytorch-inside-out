@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/28-cuda-graph.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUDA Graph</title><link rel="stylesheet" href="anim.css">
+<html lang="zh"><head><meta name="description" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销：《PyTorch 从里到外》第 28 章 · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/28-cuda-graph.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销 · PyTorch 从里到外">
+<meta property="og:description" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销：《PyTorch 从里到外》第 28 章 · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/pytorch-inside-out/animations/28-cuda-graph.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销 · PyTorch 从里到外">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta name="twitter:title" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销 · PyTorch 从里到外">
+<meta name="twitter:description" content="CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销：《PyTorch 从里到外》第 28 章 · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销","url":"https://wikieden.github.io/pytorch-inside-out/animations/28-cuda-graph.html","description":"CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销：《PyTorch 从里到外》第 28 章 · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/pytorch-inside-out/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"PyTorch 从里到外","item":"https://wikieden.github.io/pytorch-inside-out/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/pytorch-inside-out/animations/"},{"@type":"ListItem","position":4,"name":"CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CUDA Graph · 训练里用 compile 与 CUDA Graphs：消灭碎活和启动开销 · PyTorch 从里到外</title><link rel="stylesheet" href="anim.css">
 <style>svg text.cap{font-size:15px;font-weight:500}svg text.big{font-size:14px;font-weight:500}</style></head>
 <body><main>
 <h1>第 28 章 · 逐个 launch、融合、一次重放</h1>

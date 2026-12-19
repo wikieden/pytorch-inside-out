@@ -1,6 +1,22 @@
 <!doctype html>
-<html lang="zh"><head><link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/36-bench.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>benchmark 与容差</title><link rel="stylesheet" href="anim.css">
+<html lang="zh"><head><meta name="description" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线：《PyTorch 从里到外》第 36 章 · benchmark 与正确性：测准、对齐、再上线的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<link rel="canonical" href="https://wikieden.github.io/pytorch-inside-out/animations/36-bench.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="wikieden">
+<meta property="og:title" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线 · PyTorch 从里到外">
+<meta property="og:description" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线：《PyTorch 从里到外》第 36 章 · benchmark 与正确性：测准、对齐、再上线的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<meta property="og:url" content="https://wikieden.github.io/pytorch-inside-out/animations/36-bench.html">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线 · PyTorch 从里到外">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wikieden.github.io/pytorch-inside-out/og.png">
+<meta name="twitter:title" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线 · PyTorch 从里到外">
+<meta name="twitter:description" content="benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线：《PyTorch 从里到外》第 36 章 · benchmark 与正确性：测准、对齐、再上线的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线","url":"https://wikieden.github.io/pytorch-inside-out/animations/36-bench.html","description":"benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线：《PyTorch 从里到外》第 36 章 · benchmark 与正确性：测准、对齐、再上线的可交互动画，可以播放自动演示、单步推进、拖动参数看结果怎么变。","learningResourceType":"interactive simulation","inLanguage":"zh-CN","isPartOf":{"@id":"https://wikieden.github.io/pytorch-inside-out/#book"},"author":{"@id":"https://wikieden.github.io/#person"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"讲义书合集","item":"https://wikieden.github.io/ai-books/"},{"@type":"ListItem","position":2,"name":"PyTorch 从里到外","item":"https://wikieden.github.io/pytorch-inside-out/"},{"@type":"ListItem","position":3,"name":"动画","item":"https://wikieden.github.io/pytorch-inside-out/animations/"},{"@type":"ListItem","position":4,"name":"benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线"}]}]}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>benchmark 与容差 · benchmark 与正确性：测准、对齐、再上线 · PyTorch 从里到外</title><link rel="stylesheet" href="anim.css">
 <style>svg text.cap{font-size:15px;font-weight:500}svg text.big{font-size:14px;font-weight:500}svg text.code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}</style></head>
 <body><main>
 <h1>第 36 章 · 测量的分布与容差带</h1>
