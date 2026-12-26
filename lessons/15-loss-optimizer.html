@@ -390,10 +390,10 @@ AdamW 先衰减，再用惯性除以平时梯度，首步约等学习率；fused
 <h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
 <blockquote>
 <p>用 torch 把讲义里的数字跑一遍。代码在仓库本地 <code>pytorch-deep-dive/solutions/chapter-code/ch15_loss_optimizer.py</code>，配套测试 <code>tests/test_ch07_15.py</code>；同一章的 notebook：<code>notebooks/ch15_loss_optimizer.ipynb</code>（讲解和代码放在一起，一格一格边读边跑）。Mac 上直接能跑，不需要 GPU：</p>
-<p><code>bash  
-cd pytorch-deep-dive/solutions/chapter-code  
-uv run python ch15_loss_optimizer.py   # 一步一步打印  
-uv run pytest tests/test_ch07_15.py</code></p>
+<pre><code class="language-bash">cd pytorch-deep-dive/solutions/chapter-code
+uv run python ch15_loss_optimizer.py   # 一步一步打印
+uv run pytest tests/test_ch07_15.py
+</code></pre>
 </blockquote>
 <p><strong>讲义 ↔ 代码</strong>：</p>
 <table>

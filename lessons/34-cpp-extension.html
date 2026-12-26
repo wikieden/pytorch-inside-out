@@ -379,10 +379,10 @@ load_inline 学习、setup.py 发布，ninja 要在 PATH；-O3 先写对，手�
 <h3 id="_9">代码对照：把本章的数字用代码算一遍</h3>
 <blockquote>
 <p>用 torch 把讲义里的数字跑一遍。代码在仓库本地 <code>pytorch-deep-dive/solutions/chapter-code/ch34_cpp_extension.py</code>，配套测试 <code>tests/test_ch29_36.py</code>；同一章的 notebook：<code>notebooks/ch34_cpp_extension.ipynb</code>（讲解和代码放在一起，一格一格边读边跑）。Mac 上直接能跑（第一次运行要编译几秒，需要 ninja 和 C++ 编译器）：</p>
-<p><code>bash  
-cd pytorch-deep-dive/solutions/chapter-code  
-uv run python ch34_cpp_extension.py   # 一步一步打印  
-uv run pytest tests/test_ch29_36.py</code></p>
+<pre><code class="language-bash">cd pytorch-deep-dive/solutions/chapter-code
+uv run python ch34_cpp_extension.py   # 一步一步打印
+uv run pytest tests/test_ch29_36.py
+</code></pre>
 </blockquote>
 <p><strong>讲义 ↔ 代码</strong>：</p>
 <table>
